@@ -1,0 +1,15 @@
+{
+  "source_video": "IMG_6358.MOV",
+  "selected_frames": 302,
+  "aligned_frames": 299,
+  "training_steps": 24000,
+  "gaussians": 800000,
+  "ply_bytes": 188801551,
+  "splat_bytes": 25600000,
+  "variant": "with-people",
+  "training_resolution": 1440,
+  "people_masked": false,
+  "geometry_cleaned": false,
+  "notes": "Areas with moving people and unobserved surfaces may remain incomplete. The compact .splat stores base color; .ply preserves spherical harmonics.",
+  "model_file": "model.compressed.ply"
+}

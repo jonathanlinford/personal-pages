@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kitchen and living room — two splats</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+    body { max-width: 1100px; margin: 48px auto; padding: 0 24px; }
+    h1 { font-size: 28px; font-weight: 600; }
+    p { line-height: 1.5; }
+    .views { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    img { display: block; width: 100%; height: auto; }
+    a { color: inherit; }
+    .open { display: inline-block; padding: 12px 18px; background: #345bdb; color: white; border-radius: 8px; text-decoration: none; margin: 12px 0; }
+    .small { opacity: .75; font-size: 14px; }
+    .comparison { margin-top: 36px; }
+  </style>
+<meta name="description" content="Explore matching 3D scans of the kitchen and living room, with people retained or masked out.">
+<meta property="og:title" content="Kitchen and living room — 3D scans">
+<meta property="og:description" content="Two interactive Gaussian splat reconstructions with matching rendered views.">
+<meta property="og:image" content="https://jonathanlinford.github.io/personal-pages/gaussian-room-scan/preview.jpg">
+<meta property="og:url" content="https://jonathanlinford.github.io/personal-pages/gaussian-room-scan/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://jonathanlinford.github.io/personal-pages/gaussian-room-scan/">
+</head>
+<body>
+  <p><a href="../">← Jonny’s Pages</a></p><h1>Kitchen and living room</h1>
+  <p>Two 3D reconstructions from the same video and camera positions.</p>
+  <div class="views">
+    <section>
+      <h2>With people</h2>
+      <a href="with-people/full-viewer/"><img src="with-people/frame_0101.jpg" alt="Rendered kitchen and living room with people retained"></a>
+      <a class="open" href="with-people/full-viewer/">Explore with people</a>
+      <p class="small">People are retained. Movement during capture can create ghosting.</p>
+      <a href="with-people/model.compressed.ply" download>Download 3D model (.ply)</a><p><a href="with-people/captured/frame_0101.png" target="_blank" rel="noopener">View rendered image</a></p>
+    </section>
+    <section>
+      <h2>Room only</h2>
+      <a href="room-only/full-viewer/"><img src="room-only/frame_0101.jpg" alt="Rendered kitchen and living room with people masked during training"></a>
+      <a class="open" href="room-only/full-viewer/">Explore room only</a>
+      <p class="small">People are masked during training. Surfaces hidden behind them may have gaps or remnants.</p>
+      <a href="room-only/model.compressed.ply" download>Download 3D model (.ply)</a><p><a href="room-only/captured/frame_0101.png" target="_blank" rel="noopener">View rendered image</a></p>
+    </section>
+  </div>
+  <div class="comparison">
+    <h2>Matching viewpoints</h2>
+    <img src="frame_0121-comparison.jpg" alt="Matching dining-room views: with people on the left, room only on the right">
+    <img src="frame_0181-comparison.jpg" alt="Matching chair views: with people on the left, room only on the right">
+  </div>
+</body>
+</html>

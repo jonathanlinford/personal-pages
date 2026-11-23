@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kitchen and living room — room only</title>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#171717;font:14px system-ui,sans-serif;color:white}
+#scene{display:block;width:100%;height:100%;touch-action:none}
+#controls{position:absolute;top:12px;left:14px;padding:12px 14px;background:rgba(15,15,15,.76);border-radius:8px;max-width:calc(100% - 56px)}
+h1{font-size:18px;margin:0 0 6px}p{margin:5px 0}a{color:white}select,button{font:inherit;padding:4px 6px}#status{font-size:12px;opacity:.85}
+</style><meta name="description" content="Explore matching 3D scans of the kitchen and living room, with people retained or masked out.">
+<meta property="og:title" content="Kitchen and living room — room only">
+<meta property="og:description" content="Two interactive Gaussian splat reconstructions with matching rendered views.">
+<meta property="og:image" content="https://jonathanlinford.github.io/personal-pages/gaussian-room-scan/preview.jpg">
+<meta property="og:url" content="https://jonathanlinford.github.io/personal-pages/gaussian-room-scan/room-only/full-viewer/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://jonathanlinford.github.io/personal-pages/gaussian-room-scan/room-only/full-viewer/">
+</head><body>
+<canvas id="scene" aria-label="Interactive 3D reconstruction"></canvas>
+<div id="controls"><h1 id="title">Kitchen and living room</h1>
+<p><a href="../../with-people/full-viewer/">With people</a> · <a href="../../room-only/full-viewer/">Room only</a> · <a href="../../">Both versions</a></p>
+<p><label for="views">Captured view: </label><select id="views"></select></p>
+<p>Drag to look · Arrows / WASD to move · Wheel to move forward or back</p>
+<p id="status" role="status">Loading…</p></div>
+<script type="module" src="../../runtime/full-viewer.js"></script></body></html>
