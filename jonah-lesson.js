@@ -1,0 +1,13 @@
+"use strict";
+const stages=[
+['⛵','The wrong direction','Jonah went toward Tarshish instead of Nineveh. A powerful storm came while he was at sea.','What had God asked Jonah to do? Point in one direction, then turn the other way.'],
+['🐟','A prayer from the deep','The sailors threw Jonah into the sea at his request. The Lord prepared a great fish to swallow him. Inside the fish, Jonah prayed to the Lord.','Can we pray when we have made a mistake? Fold your arms to show Jonah praying.'],
+['☀️','Called again','The fish released Jonah onto dry land. The Lord called him to Nineveh again. This time Jonah went and delivered God’s warning.','What changed in Jonah’s actions? Walk your fingers toward Nineveh.'],
+['🏘️','A city turns back','The people of Nineveh believed God and turned from their evil ways. God saw their change and spared the city.','What matters more: saying we will change, or beginning to change?'],
+['🌱','The lesson after the fish','Jonah was angry that Nineveh was spared. God used a plant that grew and withered to teach Jonah about His care for the people of the city.','Does God care only about people we like? Open your hands wide to show making room for others.']
+];let current=0;const el=id=>document.getElementById(id);
+function render(){const s=stages[current];['storyIcon','storyTitle','storyText','storyQuestion'].forEach((id,i)=>el(id).textContent=s[i]);el('storyCount').textContent=`${current+1} of ${stages.length}`;el('previous').disabled=current===0;el('next').disabled=current===stages.length-1;el('storyAnnouncement').textContent=`Moment ${current+1}. ${s[1]}. ${s[2]} ${s[3]}`;}
+el('previous').addEventListener('click',()=>{if(current>0){current--;render()}});el('next').addEventListener('click',()=>{if(current<stages.length-1){current++;render()}});
+el('finish').addEventListener('click',()=>{el('finishFeedback').textContent='Jesus Christ can help you take that step. You can begin today.';el('finish').textContent='I can begin today';});el('print').addEventListener('click',()=>window.print());
+let printState=[];addEventListener('beforeprint',()=>{printState=[...document.querySelectorAll('details')].map(d=>[d,d.open]);printState.forEach(([d])=>d.open=true)});addEventListener('afterprint',()=>printState.forEach(([d,open])=>d.open=open));
+const nav=[...document.querySelectorAll('.path a')];function mark(){let active=0;nav.forEach((a,i)=>{if(document.querySelector(a.hash).getBoundingClientRect().top<innerHeight*.45)active=i});nav.forEach((a,i)=>{a.classList.toggle('active',i===active);if(i===active)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current')})}addEventListener('scroll',mark,{passive:true});mark();
