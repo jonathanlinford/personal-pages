@@ -1,0 +1,27 @@
+.stephead { flex-wrap: wrap; }
+.scene { margin: 1.5rem auto; max-width: 720px; }
+.scene a, .scene img { display: block; }
+.scene img { width: 100%; height: auto; }
+.discovery {
+  margin: 0.75rem 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid #aebbb1;
+  border-radius: 14px;
+  background: #fff9ee;
+  color: #234d4f;
+}
+.discovery summary { cursor: pointer; font-weight: 700; }
+.discovery p, .panel .discovery p { margin: 0.6rem 0 0; color: #234d4f; }
+.reveal-grid .discovery { margin: 0; }
+.panel a { color: inherit; text-decoration: underline; }
+.takehome ul { padding-inline-start: 1.4em; }
+button:focus-visible, a:focus-visible, summary:focus-visible {
+  outline: 3px solid #a24924;
+  outline-offset: 4px;
+}
+@media print {
+  #print, .path { display: none; }
+  .scene { max-width: 3.6in; break-inside: avoid; }
+  .discovery { break-inside: avoid; }
+  details::details-content { content-visibility: visible; }
+}
