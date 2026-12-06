@@ -25,3 +25,16 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   .discovery { break-inside: avoid; }
   details::details-content { content-visibility: visible; }
 }
+
+.lesson-video {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  aspect-ratio: 16 / 9;
+  background: #182e39;
+  border-radius: 12px;
+}
+
+@media print {
+  .lesson-video { display: none; }
+}
