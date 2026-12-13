@@ -43,6 +43,11 @@ const clues = [...list.querySelectorAll("li")].map(item => ({
   question: item.querySelector("b").textContent,
   explanation: item.querySelector("b").nextSibling.textContent.trim()
 }));
+const hints = {
+  temple: "Think about the work Haggai asked the people to finish.",
+  robe: "Which picture shows how Jesus can help us become clean again?",
+  king: "Think about the people waiting by the road in Jerusalem."
+};
 const buttons = [...document.querySelectorAll("[data-scene]")];
 const next = document.getElementById("next");
 const feedback = document.getElementById("feedback");
@@ -64,7 +69,7 @@ for (const button of buttons) {
     if (button.dataset.scene !== clue.answer) {
       button.classList.add("miss");
       button.disabled = true;
-      feedback.textContent = "Good try! Take another look and try another picture.";
+      feedback.textContent = hints[clue.answer];
       buttons.find(other => !other.disabled).focus({preventScroll: true});
       return;
     }
