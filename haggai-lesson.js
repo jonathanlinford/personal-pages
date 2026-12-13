@@ -64,7 +64,7 @@ for (const button of buttons) {
     if (button.dataset.scene !== clue.answer) {
       button.classList.add("miss");
       button.disabled = true;
-      feedback.textContent = "Look again. Which other picture fits the clue?";
+      feedback.textContent = "Good try! Take another look and try another picture.";
       buttons.find(other => !other.disabled).focus({preventScroll: true});
       return;
     }
