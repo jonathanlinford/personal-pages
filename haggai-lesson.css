@@ -1,0 +1,49 @@
+.hero h1 { max-width: none; font-size: clamp(52px, 8.6vw, 86px); text-wrap: balance; }
+.hero em { display: inline-block; }
+.gallery { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; }
+.gallery a { display: block; border-radius: 14px; }
+.gallery a:first-child { grid-row: span 2; position: relative; }
+.gallery a:first-child img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
+.hero .gallery img { aspect-ratio: 3 / 2; border-radius: inherit; }
+.dek { max-width: 680px; margin: 26px auto; color: var(--green); text-align: center; font: 500 clamp(24px,4vw,31px)/1.25 Newsreader, Georgia, serif; text-wrap: balance; }
+.stephead { margin-bottom: 12px; }
+.stephead h2 { margin-bottom: 0; }
+.kid-card, .video-block { max-width: 760px; margin: 24px auto; }
+.picture:focus-visible { outline-offset: -5px; }
+.discovery { margin: 16px 0; border-radius: 14px; background: var(--cream); border: 1px solid var(--rule); }
+.discovery summary { padding: 16px 20px; }
+.discovery p { margin: 0 20px 16px; }
+.discovery ol { padding: 0 24px 0 42px; }
+.practice .discovery { margin-bottom: 0; }
+#watch { scroll-margin-top: 76px; }
+video { display: block; width: 100%; aspect-ratio: 16/9; background: #142d2d; border-radius: 14px; }
+.guesses { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin-top: 20px; }
+.guesses button { color: var(--green); background: var(--cream); font-weight: 700; border: 0; padding: 0 0 6px; border-radius: 10px; }
+.guesses img { display: block; width: 100%; aspect-ratio: 3/2; border-radius: 10px 10px 0 0; margin-bottom: 6px; }
+.guesses .correct { background: var(--gold); box-shadow: 0 0 0 3px var(--gold); }
+.guesses .miss img { opacity: .45; }
+.guesses button:focus-visible { outline-color: white; }
+#next { margin-bottom: 0; }
+@media (max-width: 600px) {
+  .hero h1 { font-size: clamp(42px,12vw,63px); }
+  .topbar { gap: 8px; }
+  .topbar .quiet { padding: 8px 10px; }
+  .gallery { gap: 4px; }
+  .gallery a { border-radius: 8px; }
+  .stephead .time { margin-top: -4px; }
+  .guesses { gap: 8px; }
+  .guesses button { font-size: 16px; }
+}
+@media print {
+  .hero { padding: 0; }
+  .hero h1 { font-size: 35pt; }
+  .gallery, #quiz, video { display: none; }
+  .step { break-inside: auto; }
+  .stephead, .video-block h3 { break-after: avoid; }
+  .stephead h2 { font-size: 22pt; }
+  .kid-card { max-width: 3.4in; break-inside: avoid; margin: 10pt auto; }
+  .kid-card .picture, #clue-list { display: block !important; }
+  .kid-card figcaption, .kid-card figcaption b, .teacher, .notes { font-size: 11pt; }
+  .discovery, .takehome, .practice, .question { break-inside: avoid; }
+  .takehome .label { color: black; }
+}
