@@ -91,15 +91,19 @@ newRound(10);
 document.getElementById("count").hidden = false;
 
 const notes = document.getElementById("notes");
-function openShortPlan() {
+function openNotes() {
   if (location.hash === "#notes") notes.open = true;
 }
-window.addEventListener("hashchange", openShortPlan);
+window.addEventListener("hashchange", openNotes);
 document.querySelector('a[href="#notes"]').addEventListener("click", () => { notes.open = true; });
-openShortPlan();
+openNotes();
 
 const videos = [...document.querySelectorAll("video")];
 for (const video of videos) {
+  const panel = video.closest("details");
+  panel?.addEventListener("toggle", () => {
+    if (!panel.open && !video.paused) video.pause();
+  });
   video.addEventListener("play", () => {
     for (const other of videos) if (other !== video) other.pause();
   });
