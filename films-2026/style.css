@@ -38,3 +38,9 @@ article button{font-size:14px}article button:first-child{color:var(--accent)}
 @media(max-width:1000px){.room{grid-template-columns:minmax(0,1fr) 280px;gap:15px}nav img{display:none}nav button{padding:10px;font-size:14px}aside{padding-left:15px}}
 @media(max-width:790px){main{width:93%;padding-top:12px}header small{font-size:10px;letter-spacing:1px}nav{gap:6px;margin:14px 0}nav button{padding:9px 4px;justify-content:center;text-align:center}nav span{font-size:0}nav b{margin:0;font-size:14px}.room{display:block}.room>div{position:sticky;top:0;background:var(--bg);z-index:2;padding-bottom:1px}video{max-height:53dvh}.caption{font-size:16px;margin:6px 0}aside{border:0;padding:8px 0}h2{font-size:26px}#buttons{grid-template-columns:1.7fr 1fr}#buttons button{font-size:14px;padding:10px 3px}article{grid-template-columns:auto 1fr;gap:9px}article div{grid-row:2;grid-column:1/-1}article button:last-child{justify-self:end}#inbox .bar{flex-wrap:wrap}footer{font-size:13px}#problem:empty{display:none}}
 @media(max-height:480px){.room>div{position:static}video{max-height:90dvh}}
+#tip{background:#202620;color:var(--paper);width:min(89vw,390px);max-height:90dvh;border:1px solid #52574f;border-radius:15px;padding:28px 24px;text-align:center;box-shadow:0 30px 90px #0008}
+#tip::backdrop{background:#070b09cd;backdrop-filter:blur(5px)}
+#tip svg{color:var(--accent)}
+#tip h2{font-size:32px;margin:12px 0}
+#tip p{font-size:16px;line-height:1.5;color:#d1d6ce;margin-bottom:22px}
+#tip button{width:100%;min-height:48px}

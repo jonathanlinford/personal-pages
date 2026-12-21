@@ -248,12 +248,21 @@ $('export').onclick=()=>{
 }
 for(const id of ['filter','pass','quiet','finalOnly'])$(id).onchange=renderNotes
 $('retry').onclick=()=>location.reload()
+function mobileTip(){
+ const tip=$('tip')
+ if(!matchMedia('(max-width: 790px), (pointer: coarse) and (max-width: 1366px)').matches||!tip.showModal)return
+ try{if(sessionStorage.getItem('films26-tip'))return}catch{}
+ $('continue').onclick=()=>tip.close()
+ tip.onclose=()=>{try{sessionStorage.setItem('films26-tip','seen')}catch{}}
+ tip.showModal()
+}
 async function init(){
  if(!/^[a-zA-Z0-9_-]{43}$/.test(key)){$('message').textContent='Invitation required';return}
  try{
   const info=await request('/open',{})
   ticket=info.ticket;owner=info.owner
   await restore()
+  mobileTip()
   $('filter').add(new Option('All versions',''))
   for(let i=1;i<=5;i++){
    const b=el('button',''),img=new Image(),s=el('span','')
