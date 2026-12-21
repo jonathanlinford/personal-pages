@@ -99,6 +99,7 @@ function paint(){
  $('done').hidden=final
  $('again').hidden=!final
  $('name').disabled=rec
+ $('quality').disabled=final
  $('clock').textContent=time(at())
  $('label').textContent=anchor?.final||(!anchor&&final)?'Write final thoughts':'Write a note'+(anchor?' at '+time(anchor.at):'')
 }
@@ -109,7 +110,7 @@ async function activate(){
  try{
   const c=ctx=new AudioContext()
   await c.resume()
-  await c.audioWorklet.addModule('mic.js')
+  await c.audioWorklet.addModule('mic.js?v=2')
   if(gen!==generation)return
   const s=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true,autoGainControl:true}})
   if(gen!==generation){s.getTracks().forEach(t=>t.stop());return}
@@ -167,14 +168,14 @@ $('watch').onclick=()=>{
 }
 $('done').onclick=wrap
 $('again').onclick=()=>{if(restart()){armed=true;activate()}}
-v.onplay=()=>{if(final){if(!restart())return v.pause()}if(armed&&!stream)activate();paint()}
+v.onplay=()=>{$('listen').pause();if(final){if(!restart())return v.pause()}if(armed&&!stream)activate();paint()}
 v.onplaying=()=>{playing=true;if(armed&&!stream)activate();paint()}
 v.onpause=()=>{if(!v.paused)return;playing=false;if(!final)release()}
 v.onwaiting=()=>{playing=false;flush();paint()}
 v.onseeking=()=>{if(!final){flush();playing=false;paint()}}
 v.onseeked=()=>{playing=!v.paused&&v.readyState>=3;paint()}
 v.onratechange=flush
-v.onended=wrap
+v.onended=()=>{if(v.ended)wrap()}
 v.ontimeupdate=()=>{if(!final)$('clock').textContent=time(v.currentTime)}
 v.onerror=()=>{armed=false;release();problem($('quality').value?'This browser may not play 4K HDR. Choose 1080p.':'The film did not load. Reopen your invitation to reconnect.')}
 $('quality').onchange=()=>{const pos=v.currentTime,old=session;select(film,pos);session=old}
@@ -197,14 +198,14 @@ function renderNotes(){
  }
  if(groups.has(previous))$('pass').value=previous
  const pass=$('pass').value
- const view=rows.filter(r=>(!filter||r.film===filter)&&(!pass||r.session===pass)&&($('quiet').checked||r.status!=='quiet'))
- if(pass)view.sort((a,b)=>a.elapsed-b.elapsed||a.stamp.localeCompare(b.stamp))
+ const view=rows.filter(r=>(!filter||r.film===filter)&&(!pass||r.session===pass)&&(!$('finalOnly').checked||r.final)&&($('quiet').checked||r.status!=='quiet'))
+ if(pass)view.sort((a,b)=>a.stamp.localeCompare(b.stamp))
  const list=$('rows');list.replaceChildren()
  if(!view.length)list.append(el('p','No comments here yet. This view updates automatically.'))
  for(const r of view){
   const a=el('article',''),summary=el('div','')
   const words=r.words?JSON.parse(r.words):[]
-  const when=words[0]?.[0]??r.at
+  const when=Math.min(r.until,words[0]?.[0]??r.at)
   const jump=el('button','V'+r.film+' · '+(r.final?'Final thoughts':time(when)))
   jump.onclick=()=>{
    if(!keepDraft())return
@@ -245,7 +246,7 @@ $('export').onclick=()=>{
  a.href=URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)],{type:'application/json'}))
  a.download='Family films - notes.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
 }
-for(const id of ['filter','pass','quiet'])$(id).onchange=renderNotes
+for(const id of ['filter','pass','quiet','finalOnly'])$(id).onchange=renderNotes
 $('retry').onclick=()=>location.reload()
 async function init(){
  if(!/^[a-zA-Z0-9_-]{43}$/.test(key)){$('message').textContent='Invitation required';return}
