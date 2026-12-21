@@ -5,7 +5,7 @@ const key=location.hash.slice(1), uuid=()=>crypto.randomUUID()
 const time=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
 const label=i=>'V'+i+' · '+names[i]
 const el=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e}
-let ticket,owner,film=5,session=uuid(),final=false,armed=false,playing=false,stream,ctx,node,source,generation=0,asking=false
+let ticket,owner,film=1,session=uuid(),final=false,armed=false,playing=false,stream,ctx,node,source,generation=0,asking=false
 let anchor=null,parts=[],start=0,speed=1,elapsed=0,db,queue=new Map(),sending=false,rows=[],oldList=''
 const duration=()=>Number.isFinite(v.duration)?v.duration:248.867
 const at=()=>final?duration():v.currentTime
@@ -275,7 +275,7 @@ async function init(){
   $('gate').hidden=true;$('app').hidden=false
   if(owner){$('role').textContent='Owner · private';$('inbox').hidden=false;update()}
   const first=Number(new URLSearchParams(location.search).get('v'))
-  select([1,2,3,4,5].includes(first)?first:5)
+  select([1,2,3,4,5].includes(first)?first:1)
  }catch(e){$('message').textContent=e.message==='403'?'This invitation is invalid':'Unable to reach the screening room'}
 }
 init()
