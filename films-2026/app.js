@@ -1,6 +1,6 @@
 'use strict'
 const $=id=>document.getElementById(id), v=$('film'), api='https://linford-server.tail8743cd.ts.net:8443'
-const names=['','Coming Up Roses','Coming Up Roses · Recut','Little by Little','All the Way Home','Six Impossible Things']
+const names=['','Coming Up Roses','Coming Up Roses · Recut','Little by Little','All the Way Home','Six Impossible Things','Family Cut']
 const key=location.hash.slice(1), uuid=()=>crypto.randomUUID()
 const time=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
 const label=i=>'V'+i+' · '+names[i]
@@ -264,7 +264,7 @@ async function init(){
   await restore()
   mobileTip()
   $('filter').add(new Option('All versions',''))
-  for(let i=1;i<=5;i++){
+  for(let i=1;i<=6;i++){
    const b=el('button',''),img=new Image(),s=el('span','')
    b.dataset.i=i;b.setAttribute('aria-label',label(i))
    b.onclick=()=>{if(keepDraft())select(i)}
@@ -275,7 +275,7 @@ async function init(){
   $('gate').hidden=true;$('app').hidden=false
   if(owner){$('role').textContent='Owner · private';$('inbox').hidden=false;update()}
   const first=Number(new URLSearchParams(location.search).get('v'))
-  select([1,2,3,4,5].includes(first)?first:1)
+  select([1,2,3,4,5,6].includes(first)?first:1)
  }catch(e){$('message').textContent=e.message==='403'?'This invitation is invalid':'Unable to reach the screening room'}
 }
 init()
