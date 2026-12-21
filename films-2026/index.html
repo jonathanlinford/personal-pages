@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://linford-server.tail8743cd.ts.net:8443; img-src https://linford-server.tail8743cd.ts.net:8443; media-src https://linford-server.tail8743cd.ts.net:8443 blob:; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Screening room · 2026</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<header><h1><i>Family films</i> <span>2026</span></h1><small id="role">Private screening</small></header>
+<section id="gate"><h2 id="message">Opening the screening room…</h2><p>Use the full invitation link from Jonny. Please keep it in the family.</p><button id="retry">Try again</button></section>
+<div id="app" hidden>
+<nav id="cuts" aria-label="Film versions"></nav>
+<div class="room">
+<div>
+<div id="stage"><video id="film" playsinline controls preload="metadata" crossorigin="anonymous" controlslist="nodownload" disablepictureinpicture></video><strong id="badge" hidden>● Recording</strong></div>
+<div class="caption"><span id="title"></span><select aria-label="Video quality" id="quality"><option value="">1080p</option><option value="-hdr">4K HDR</option></select></div>
+<p id="problem" role="alert"></p>
+</div>
+<aside>
+<div class="bar"><small id="mode">Feedback</small><time id="clock">0:00</time></div>
+<h2 id="heading">Talk as you watch</h2>
+<p id="explain">With voice on, your microphone audio goes to Jonny as the film plays. He can hear it and read an automatic transcript. Pausing stops the mic.</p>
+<label id="namebox">Your name <span>optional</span><input id="name" maxlength="60" placeholder="Guest" autocomplete="given-name"></label>
+<div id="buttons">
+<button class="primary" id="voice">Play &amp; record feedback</button>
+<button id="watch">Watch only</button>
+</div>
+<p id="mic" role="status">Mic off · Headphones recommended</p>
+<form id="form"><label for="comment" id="label">Write a note</label><textarea id="comment" maxlength="1500" rows="2" placeholder="What stood out?"></textarea>
+<button id="send" type="submit">Send note</button></form>
+<p id="sync" role="status"></p>
+<button id="done">Leave final thoughts</button>
+<button id="again" hidden>Replay &amp; record a new pass</button>
+</aside></div>
+<section id="inbox" hidden><div class="bar"><h2>Screening notes</h2><button id="export">Export all notes</button></div>
+<div class="bar filters"><select id="filter" aria-label="Filter by film"></select><select id="pass" aria-label="Filter by viewing"><option value="">All viewings</option></select><label><input type="checkbox" id="quiet"> Include quiet audio</label><small id="live"></small></div>
+<audio id="listen" controls hidden></audio><div id="rows"></div></section>
+<footer>Every replay gets a fresh set of notes. You can return to any film as often as you like.</footer>
+</div>
+</main>
+<script src="app.js" defer></script>
+</html>
