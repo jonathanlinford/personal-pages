@@ -38,17 +38,17 @@ window.addEventListener("scroll", markSection, { passive: true });
 window.addEventListener("resize", markSection);
 markSection();
 
-// Symbols of Christ interactive game
+// Symbols of Christ interactive game (4 crisp clues matching the wooden ornaments)
 const symbolClues = [
   {
     answer: "star",
-    clue: "Your friends start teasing someone at recess, and you’re not sure which way to turn. You want something steady to point you toward the right choice.",
-    reply: "A Star (Numbers 24:17; Matthew 2:2). Just as the star guided the Wise Men to Bethlehem, Jesus points us in the right direction when choices feel confusing."
+    clue: "Your friends start teasing someone at recess, and you want something steady to point you toward the right choice.",
+    reply: "A Star (Numbers 24:17; Matthew 2:2). Just as the star guided the Wise Men to Bethlehem, Jesus points us the right way when choices feel confusing."
   },
   {
     answer: "shepherd",
-    clue: "You walk into a brand-new classroom where you don’t know everyone yet, and you wonder if anyone really notices you.",
-    reply: "A Shepherd (Psalm 23:1; John 10:11). A good shepherd knows every sheep by name and looks out for the one who feels alone. Jesus knows you by name."
+    clue: "You walk into a brand-new classroom next week where you don’t know everyone yet, and you wonder if anyone really notices you.",
+    reply: "A Shepherd (Psalm 23:1; John 10:11). A good shepherd knows every sheep by name and looks out for anyone who feels alone. Jesus knows you by name."
   },
   {
     answer: "light",
@@ -56,18 +56,8 @@ const symbolClues = [
     reply: "Light (Psalm 27:1; John 8:12). David sang, “The Lord is my light… whom shall I fear?” When we pray to Jesus, His peace pushes back the dark."
   },
   {
-    answer: "rock",
-    clue: "People around you are arguing and losing their tempers, and it feels tempting to yell right back.",
-    reply: "A Rock (2 Samuel 22:2–3). A rock doesn’t get swept away in a storm. Jesus helps us stay calm, steady, and kind when things around us get loud."
-  },
-  {
-    answer: "water",
-    clue: "You made a mistake that hurt someone’s feelings, and your heart feels heavy and dry.",
-    reply: "Living Water (Ezekiel 47:9; John 4:14). Ezekiel saw a river from the temple that healed everything it touched. Because of Jesus, we can repent and start fresh."
-  },
-  {
     answer: "lamb",
-    clue: "Someone asks you why Christmas is really the greatest gift Heavenly Father ever gave us.",
+    clue: "Someone asks you why Jesus is really the greatest gift Heavenly Father ever gave us.",
     reply: "The Lamb of God (Exodus 12:5; 1 Peter 1:19). The Passover lamb pointed to Jesus, who gave His life so we can be forgiven and live with our families forever."
   }
 ];
@@ -110,7 +100,7 @@ if (symbolGame) {
         nextBtn.hidden = false;
       } else {
         btn.classList.add("miss");
-        feedbackEl.textContent = "Good thought—that one could help too! Try another symbol that matches the clue even closer.";
+        feedbackEl.textContent = "Good thought—try another symbol that matches the clue even closer.";
       }
     });
   }
@@ -122,19 +112,6 @@ if (symbolGame) {
 
   renderClue();
   symbolGame.hidden = false;
-}
-
-// Year-in-review memory cards
-for (const card of document.querySelectorAll(".memory-card")) {
-  const body = card.querySelector(".mem-body");
-  if (!body) continue;
-  body.hidden = true;
-  card.setAttribute("aria-expanded", "false");
-  card.addEventListener("click", () => {
-    const open = card.getAttribute("aria-expanded") === "true";
-    card.setAttribute("aria-expanded", String(!open));
-    body.hidden = open;
-  });
 }
 
 // Name of Jesus 2027 picker
@@ -204,7 +181,6 @@ if (namePicker) {
   namePicker.hidden = false;
 }
 
-// Teacher notes hash opening
 const notes = document.getElementById("notes");
 function openNotes() {
   if (location.hash === "#notes" && notes) notes.open = true;
@@ -216,7 +192,6 @@ if (notesLink && notes) {
 }
 openNotes();
 
-// Pause video if collapsed or another video plays
 const videos = [...document.querySelectorAll("video")];
 for (const video of videos) {
   const panel = video.closest("details");

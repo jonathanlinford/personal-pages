@@ -32,6 +32,9 @@
   gap: 10px;
   margin-top: 18px;
 }
+.symbol-grid.four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
 .symbol-btn {
   display: flex;
   flex-direction: column;
@@ -169,7 +172,7 @@
   margin-top: 22px;
 }
 @media (max-width: 640px) {
-  .symbol-grid {
+  .symbol-grid, .symbol-grid.four {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
   }
