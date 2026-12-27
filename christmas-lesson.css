@@ -1,0 +1,213 @@
+:root {
+  --green: #18473c;
+  --rust: #8f2d2d;
+  --gold: #e6b85d;
+}
+.hero h1 {
+  font-size: clamp(44px, 7.6vw, 80px);
+  max-width: none;
+}
+.hero .dek {
+  margin-bottom: 16px;
+}
+.shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 auto 28px;
+  font-size: 16px;
+}
+.shortcuts a {
+  padding: 8px 12px;
+  color: var(--green);
+  font-weight: 600;
+}
+.video-block, #symbol-game, #choose-name, #notes {
+  scroll-margin-top: 82px;
+}
+.symbol-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+.symbol-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px 10px;
+  border: 1px solid #ffffff55;
+  border-radius: 14px;
+  background: #ffffff12;
+  color: var(--cream);
+  font-weight: 700;
+  font-size: 16px;
+  text-align: center;
+  transition: background .18s, transform .18s, border-color .18s;
+}
+.symbol-btn:hover {
+  background: #ffffff24;
+  transform: translateY(-1px);
+}
+.symbol-btn .sym-icon {
+  font-size: 28px;
+  line-height: 1;
+}
+.symbol-btn.correct {
+  background: var(--gold);
+  color: #1f332b;
+  border-color: var(--gold);
+}
+.symbol-btn.miss {
+  opacity: .48;
+  border-style: dashed;
+}
+.symbol-btn:focus-visible, .name-pills button:focus-visible {
+  outline-color: white;
+}
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 22px 0;
+}
+.memory-card {
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  background: var(--cream);
+  color: var(--ink);
+  padding: 16px 18px;
+  text-align: left;
+  transition: background .18s, border-color .18s;
+}
+.memory-card:hover {
+  border-color: var(--green);
+}
+.memory-card .mem-tag {
+  display: block;
+  font: 500 11px/1.4 'DM Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--rust);
+  margin-bottom: 4px;
+}
+.memory-card strong {
+  display: block;
+  font: 700 22px/1.2 'Newsreader', Georgia, serif;
+  color: var(--green);
+  margin-bottom: 6px;
+}
+.memory-card .mem-body {
+  display: block;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.memory-card[aria-expanded=true] {
+  background: #f0e8d7;
+  border-color: var(--green);
+}
+.memory-card[aria-expanded=true] .mem-body {
+  color: var(--ink);
+}
+.name-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0 20px;
+}
+.name-pills button {
+  border: 1px solid #ffffff66;
+  border-radius: 999px;
+  background: #ffffff12;
+  color: var(--cream);
+  padding: 10px 18px;
+  font-weight: 700;
+  font-size: 16px;
+  transition: background .18s, color .18s;
+}
+.name-pills button:hover {
+  background: #ffffff26;
+}
+.name-pills button[aria-pressed=true] {
+  background: var(--gold);
+  color: #1f332b;
+  border-color: var(--gold);
+}
+.name-card {
+  background: #fffdf8;
+  color: var(--ink);
+  border-radius: 16px;
+  padding: 20px 22px;
+}
+.name-card .nc-title {
+  font: 700 28px/1.15 'Newsreader', Georgia, serif;
+  color: var(--green);
+  margin: 0 0 6px;
+}
+.name-card .nc-ref {
+  display: inline-block;
+  font: 500 12px/1.4 'DM Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--rust);
+  margin-bottom: 10px;
+}
+.name-card p {
+  margin: 8px 0;
+  font-size: 17px;
+  line-height: 1.5;
+}
+.name-card .nc-prompt {
+  color: var(--green);
+  font-weight: 600;
+}
+.farewell-note {
+  margin-top: 22px;
+}
+@media (max-width: 640px) {
+  .symbol-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .memory-grid {
+    grid-template-columns: 1fr;
+  }
+  .shortcuts {
+    gap: 4px 10px;
+    font-size: 14px;
+  }
+  .shortcuts a {
+    padding: 8px 4px;
+  }
+  .name-pills button {
+    font-size: 15px;
+    padding: 9px 14px;
+  }
+}
+@media print {
+  .shortcuts, #symbol-game, .name-pills {
+    display: none;
+  }
+  .video-block, .memory-card, .name-card {
+    break-inside: avoid;
+  }
+  .memory-grid {
+    display: block;
+  }
+  .memory-card {
+    display: block !important;
+    width: 100%;
+    margin: 8pt 0;
+    border-color: #aaa;
+  }
+  .memory-card .mem-body[hidden] {
+    display: block !important;
+  }
+  .hero h1 {
+    font-size: 30pt;
+  }
+}
